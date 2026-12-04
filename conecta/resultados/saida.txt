@@ -1,0 +1,21 @@
+=== CONECTA BRASIL ===
+
+Municípios analisados: 6
+Conexões disponíveis: 7
+
+Conexões selecionadas:
+
+4 - 5 | Custo: 1
+2 - 3 | Custo: 2
+5 - 6 | Custo: 3
+1 - 2 | Custo: 4
+
+----------------------------
+
+Total de conexões: 4
+Custo total: 10
+
+Situação: PROJETO INVIÁVEL
+Grupos de municípios isolados: 2
+Grupo 1: 1, 2, 3
+Grupo 2: 4, 5, 6
