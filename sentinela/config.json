@@ -1,0 +1,8 @@
+{
+  "historico": "dados/historico.txt",
+  "consultas": "dados/consultas.txt",
+  "banco": "dados/historico.db",
+  "saida": "resultados",
+  "quantidade_esperada": 2000000,
+  "taxa_alarmes_falsos": 0.01
+}

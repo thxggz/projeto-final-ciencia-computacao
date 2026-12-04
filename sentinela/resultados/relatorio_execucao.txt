@@ -1,0 +1,20 @@
+=== OPERAÇÃO SENTINELA: RELATÓRIO DE EXECUÇÃO ===
+
+Configuração
+  Registros esperados (n):            2.000.000
+  Taxa desejada de alarmes falsos:    1,000%
+  Tamanho do filtro (m):              19.170.117 bits
+  Funções de hash por ID (k):         7
+
+Desempenho
+  Memória do filtro:                  2,29 MB
+  Tempo para processar o histórico:   5,47 s
+  Tempo para executar as consultas:   10,86 s
+
+Qualidade das classificações
+  Consultas processadas:              500.000
+  Dispensadas da verificação:         247.471
+  Verificações definitivas:           252.529
+    ENCONTRADO:                       250.000
+    NÃO_ENCONTRADO (alarme falso):    2.529
+  Taxa observada de alarmes falsos:   1,012%
