@@ -1,0 +1,12 @@
+# dados gerados pelos scripts (grandes demais para o repositório; os scripts recriam)
+sentinela/dados/
+sentinela/resultados/resultados.txt
+conecta/dados/
+*.db
+
+# Python
+__pycache__/
+*.pyc
+
+# editor
+.vscode/
