@@ -8,8 +8,8 @@ Configuração
 
 Desempenho
   Memória do filtro:                  2,29 MB
-  Tempo para processar o histórico:   5,47 s
-  Tempo para executar as consultas:   10,86 s
+  Tempo para processar o histórico:   4,94 s
+  Tempo para executar as consultas:   9,96 s
 
 Qualidade das classificações
   Consultas processadas:              500.000
