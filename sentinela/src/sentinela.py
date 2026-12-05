@@ -26,7 +26,6 @@ from bloom import BloomFilter, dimensionar
 from repositorio import Repositorio
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # a pasta sentinela/
-TAMANHO_LOTE = 10_000
 
 
 # ----------------------------------------------------------------------
@@ -78,21 +77,23 @@ def ler_ids(caminho):
                 yield identificador
 
 
+def descrever_arquivo(caminho):
+    """Caminho, tamanho e data de modificação: se o histórico mudar, a descrição muda."""
+    info = os.stat(caminho)
+    return f"{os.path.abspath(caminho)} | {info.st_size} bytes | {info.st_mtime_ns}"
+
+
 def preparar(config):
     """
     FASE 1: guarda os suspeitos nas duas travas.
     Devolve o filtro, o banco e o tempo que o filtro levou para processar o histórico.
     """
-    # banco: só é montado na 1ª execução (ele não depende da taxa, então é reaproveitado)
+    # banco: não depende da taxa, então é reaproveitado entre execuções;
+    # só é (re)montado se ainda não existe, se o histórico mudou ou se a montagem foi interrompida
     banco = Repositorio(config["banco"])
-    if banco.quantidade() == 0:
-        lote = []
-        for identificador in ler_ids(config["historico"]):
-            lote.append(identificador)
-            if len(lote) == TAMANHO_LOTE:
-                banco.guardar_varios(lote)
-                lote = []
-        banco.guardar_varios(lote)
+    origem = descrever_arquivo(config["historico"])
+    if banco.origem() != origem:
+        banco.montar(ler_ids(config["historico"]), origem)
 
     # filtro: calcula o tamanho do painel e acende os bits de cada suspeito
     inicio = time.perf_counter()

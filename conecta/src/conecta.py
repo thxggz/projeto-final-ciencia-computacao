@@ -104,7 +104,8 @@ def montar_saida(n, conexoes, selecionadas, grupos, limite=None):
         # RF09: relatório financeiro, só quando a rede completa é viável
         custo_todas = sum(custo for _, _, custo in conexoes)
         economia = custo_todas - custo_total
-        percentual = f"{economia / custo_todas * 100:.2f}".replace(".", ",")
+        taxa = economia / custo_todas * 100 if custo_todas > 0 else 0.0   # rede sem conexões: nada a economizar
+        percentual = f"{taxa:.2f}".replace(".", ",")
         linhas += [
             f"Custo de todas as conexões: {custo_todas}",
             f"Economia obtida: {economia}",

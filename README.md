@@ -60,9 +60,9 @@ cd sentinela
 | Outra taxa | `python src/sentinela.py --taxa 0.05` | muda a taxa de alarmes falsos sem alterar o código (o padrão fica no `config.json`) |
 | Consulta individual | `python src/sentinela.py --consultar USR-8F31A92C` | classifica um ou mais identificadores |
 | 3. Experimentos | `python src/experimentos.py` | roda as configurações A (5%), B (1%) e C (0,1%) e grava `resultados/experimentos.md` |
-| Testes | `python -m unittest -v` | 16 testes |
+| Testes | `python -m unittest -v` | 18 testes |
 
-Na primeira execução o banco SQLite (`dados/historico.db`) é montado, o que leva cerca de 1 minuto; nas seguintes ele é reaproveitado.
+Na primeira execução o banco SQLite (`dados/historico.db`) é montado, o que leva cerca de 1 minuto; nas seguintes ele é reaproveitado. Se o `historico.txt` mudar (ou a montagem for interrompida), o banco é montado de novo automaticamente.
 
 **Como funciona:** cada identificador do histórico liga k bits de um vetor de m bits (Bloom Filter) e é guardado no SQLite. Na consulta, se algum dos k bits está desligado, o identificador é `DEFINITIVAMENTE_DESCONHECIDO` e o banco nem é consultado; se todos estão ligados, é `POSSIVELMENTE_CONHECIDO` e o SQLite dá a verificação definitiva (`ENCONTRADO` ou `NÃO_ENCONTRADO`, que é um alarme falso). Nenhum identificador do histórico pode ser classificado como desconhecido, porque ele ligou os próprios bits.
 
@@ -70,7 +70,7 @@ Na primeira execução o banco SQLite (`dados/historico.db`) é montado, o que l
 |---|---|
 | `src/gerar_dados.py` | gera os dados de teste |
 | `src/bloom.py` | Bloom Filter (bits num `bytearray`, hash `blake2b` com duplo hashing) e o dimensionamento de m e k |
-| `src/repositorio.py` | verificação definitiva: tabela SQLite com o identificador como chave primária (indexada) |
+| `src/repositorio.py` | verificação definitiva: tabela SQLite com o identificador como chave primária (indexada); anota de qual arquivo foi montada |
 | `src/sentinela.py` | programa principal: fase 1 (guardar), fase 2 (classificar), monitoramento e relatório |
 | `src/experimentos.py` | as três configurações exigidas |
 
@@ -90,7 +90,7 @@ cd conecta
 | 1. Gerar as redes | `python src/gerar_redes.py` | cria em `dados/` as redes A (100), B (5.000), C (50.000) e uma rede desconectada (1.000) |
 | Rodar uma rede gerada | `python src/conecta.py dados/rede_C.txt` | em redes grandes a tela mostra 20 conexões; `resultados/saida.txt` fica completo |
 | 2. Experimentos | `python src/experimentos.py` | mede os cenários e o efeito das otimizações do Union-Find; grava `resultados/experimentos.md` |
-| Testes | `python -m unittest -v` | 14 testes |
+| Testes | `python -m unittest -v` | 15 testes |
 
 Formato da rede (`rede.txt`): a primeira linha tem `N M` (municípios e conexões) e as próximas M linhas têm `A B C` (dois municípios e o custo).
 

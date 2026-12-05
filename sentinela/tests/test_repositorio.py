@@ -33,6 +33,15 @@ class TestRepositorio(unittest.TestCase):
         indices = self.banco.conexao.execute("PRAGMA index_list('historico')").fetchall()
         self.assertGreater(len(indices), 0)
 
+    def test_montar_de_novo_troca_todo_o_conteudo(self):
+        # histórico novo: o banco não pode guardar os identificadores antigos
+        self.assertIsNone(self.banco.origem())          # nunca foi montado por completo
+        self.banco.montar(["USR-00000001", "USR-00000002"], "historico_novo.txt")
+        self.assertEqual(self.banco.origem(), "historico_novo.txt")
+        self.assertEqual(self.banco.quantidade(), 2)
+        self.assertFalse(self.banco.existe("USR-07A0CA6E"))
+        self.assertTrue(self.banco.existe("USR-00000002"))
+
 
 if __name__ == "__main__":
     unittest.main()

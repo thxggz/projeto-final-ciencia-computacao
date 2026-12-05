@@ -89,6 +89,13 @@ class TestLacoEDuplicada(unittest.TestCase):
         selecionadas, _ = kruskal(3, conexoes)
         self.assertEqual(selecionadas, [(2, 3, 3), (1, 2, 4)])
 
+    def test_um_municipio_sem_conexoes(self):
+        # caso extremo: já está "conectado" sozinho e não há nada a economizar
+        selecionadas, uf = kruskal(1, [])
+        saida = montar_saida(1, [], selecionadas, grupos_isolados(1, uf))
+        self.assertIn("Economia percentual: 0,00%", saida)
+        self.assertIn("Situação: REDE COMPLETAMENTE CONECTADA", saida)
+
 
 class TestCustoMinimo(unittest.TestCase):
     """Prova o 'menor custo': compara o Kruskal com TODAS as combinações possíveis."""

@@ -2,11 +2,13 @@
 Testes do programa principal: as duas travas juntas + o placar.
 Rodar a partir da pasta sentinela:   python -m unittest -v
 """
+import os
+import tempfile
 import unittest
 
 from bloom import BloomFilter
 from repositorio import Repositorio
-from sentinela import Monitor, classificar, formatar_resultado
+from sentinela import Monitor, classificar, formatar_resultado, preparar
 
 from .exemplo import PEDIDOS, SUSPEITOS
 
@@ -55,6 +57,35 @@ class TestSentinela(unittest.TestCase):
             formatar_resultado("USR-00000001", "DEFINITIVAMENTE_DESCONHECIDO", "DISPENSADA"),
             "USR-00000001\nClassificação: DEFINITIVAMENTE_DESCONHECIDO\nVerificação definitiva: DISPENSADA\n",
         )
+
+
+class TestHistoricoNovo(unittest.TestCase):
+
+    def test_trocar_o_historico_remonta_o_banco(self):
+        # dados inéditos: com outro historico.txt, o banco antigo não pode ser reaproveitado
+        with tempfile.TemporaryDirectory() as pasta:
+            config = {
+                "historico": os.path.join(pasta, "historico.txt"),
+                "banco": os.path.join(pasta, "historico.db"),
+                "quantidade_esperada": 100,
+                "taxa_alarmes_falsos": 0.01,
+            }
+
+            with open(config["historico"], "w", encoding="utf-8") as arquivo:
+                arquivo.write("\n".join(SUSPEITOS) + "\n")
+            _, banco, _ = preparar(config)
+            banco.fechar()
+
+            novos = ["USR-00000001", "USR-00000002", "USR-00000003"]
+            with open(config["historico"], "w", encoding="utf-8") as arquivo:
+                arquivo.write("\n".join(novos) + "\n")
+            filtro, banco, _ = preparar(config)
+            resultado = classificar("USR-00000002", filtro, banco, Monitor())
+            antigo = banco.existe(SUSPEITOS[0])
+            banco.fechar()
+
+            self.assertEqual(resultado, ("POSSIVELMENTE_CONHECIDO", "ENCONTRADO"))
+            self.assertFalse(antigo)
 
 
 if __name__ == "__main__":
