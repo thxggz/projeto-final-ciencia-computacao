@@ -20,7 +20,7 @@ def dimensionar(n, taxa):
         n    = quantidade esperada de identificadores
         taxa = taxa máxima desejada de alarmes falsos (ex.: 0.01 = 1%)
 
-    Retorna (m, k):
+    Devolve (m, k):
         m = quantidade de bits do painel:   m = -n * ln(taxa) / (ln 2)^2
         k = quantos bits cada ID liga:      k = (m / n) * ln 2
     """

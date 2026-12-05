@@ -1,20 +1,28 @@
-class UnionFind:
-    """
-    Estrutura de conjuntos disjuntos (Union-Find).
-    Controla quais municípios já se comunicam (estão no mesmo grupo).
+"""
+Union-Find (conjuntos disjuntos): os grupos de municípios da Operação Conecta Brasil.
 
-    Cada município aponta para um "pai". Quem aponta para si mesmo é o
-    chefe (representante) do grupo.
-    """
+Cada município aponta para um "pai". Quem aponta para si mesmo é o chefe
+(representante) do grupo. Duas operações:
+
+    find(x)      -> devolve o chefe do grupo de x
+    union(a, b)  -> junta os grupos de a e b (False se já eram o mesmo grupo: ciclo)
+
+Otimizações que mantêm as árvores baixas, mesmo com milhares de operações:
+    compressão de caminho  -> depois do find, todos do caminho apontam direto para o chefe
+    união por rank         -> a árvore mais baixa fica embaixo da mais alta
+"""
+
+
+class UnionFind:
 
     def __init__(self, n):
-        # Municípios vão de 1 até n. A posição 0 não é usada.
+        # municípios vão de 1 até n; a posição 0 não é usada
         self.pai = list(range(n + 1))   # no começo, cada município é chefe de si mesmo
         self.rank = [0] * (n + 1)       # altura aproximada da árvore de cada chefe
         self.grupos = n                 # no começo, cada município é um grupo isolado
 
     def find(self, x):
-        """Retorna o chefe (representante) do grupo do município x."""
+        """Devolve o chefe (representante) do grupo do município x."""
         # 1) sobe as setas até achar quem aponta para si mesmo
         chefe = x
         while self.pai[chefe] != chefe:
@@ -32,7 +40,7 @@ class UnionFind:
     def union(self, a, b):
         """
         Junta os grupos de a e b.
-        Retorna True se juntou, ou False se já estavam no mesmo grupo
+        Devolve True se juntou, ou False se já estavam no mesmo grupo
         (nesse caso a conexão formaria um ciclo).
         """
         chefe_a = self.find(a)
@@ -57,19 +65,3 @@ class UnionFind:
     def conectados(self, a, b):
         """Diz se os municípios a e b estão no mesmo grupo."""
         return self.find(a) == self.find(b)
-
-
-# exemplo: as conexões do enunciado (7 municípios), em ordem de custo
-if __name__ == "__main__":
-    uf = UnionFind(7)
-    print("Começo:", uf.grupos, "grupos")
-
-    conexoes = [(6, 7), (5, 6), (1, 3), (4, 5), (3, 4), (1, 2), (2, 3)]
-    for a, b in conexoes:
-        juntou = uf.union(a, b)
-        if juntou:
-            print(f"{a} - {b}: juntou -> grupos restantes: {uf.grupos}")
-        else:
-            print(f"{a} - {b}: já estavam no mesmo grupo (formaria ciclo)")
-
-    print("1 e 7 conectados?", uf.conectados(1, 7))
